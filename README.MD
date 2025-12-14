@@ -1,0 +1,1 @@
+The code can only detect a tuned-orange(using HUE,VAL,SAT values)
