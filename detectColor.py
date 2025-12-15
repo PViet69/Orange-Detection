@@ -11,10 +11,8 @@ def trackbars():
     cv2.createTrackbar("Sat Max", "Trackbars",255,255,empty)
     cv2.createTrackbar("Val Min", "Trackbars",0,255,empty)
     cv2.createTrackbar("Val Max", "Trackbars",255,255,empty)
-def getCountours(mask, drawOn, smoothing_factor=0.5):
+def getCountours(mask, drawOn):
     countours, Hierarchy = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    prev_bboxes = []  # Initialize a list to store previous bounding boxes for smoothing
-
     for cnt in countours:
         area = cv2.contourArea(cnt)
         if area > 500:

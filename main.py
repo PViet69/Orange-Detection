@@ -10,17 +10,6 @@ from PIL import Image
 orange = [0, 165, 255]
 cap=cv2.VideoCapture(1)
 
-# Create an image that's entirely orange
-height, width = 500, 500  # Define the dimensions of the image
-
-
-# Create a blank image and fill it with the orange color
-orange_image = np.full((height, width, 3), orange, dtype=np.uint8)
-
-# up,down=lm(orange)
-# print(up,down)
-
-
 while True:
     ret,frame=cap.read()
 
@@ -34,10 +23,6 @@ while True:
     mask=cv2.inRange(hsvImage,lower,upper)
     
     getCountours(mask,frame2)
-
-    
-        
-        
 
     stacked=stackImages(0.6,[[frame,mask],[mask,frame2]])
     cv2.imshow("frame",stacked)
